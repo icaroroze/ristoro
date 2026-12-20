@@ -113,17 +113,70 @@ section{scroll-margin-top:52px}
 .gf figcaption a{color:#555}
 .esc .gf figcaption,.esc .gf figcaption a{color:#9a9a9a}
 .gf .nt2{margin-top:14px}
-svg .mk{transition:opacity .15s}
-svg.hov .mk{opacity:.28}
-svg.hov .on .mk{opacity:1}
+.mk{transition:opacity .15s}
+.hov .mk{opacity:.28}
+.hov .on .mk{opacity:1}
 svg .hit{cursor:default;outline:none}
 svg .hit:focus-visible .fo{stroke:#111;stroke-width:1.5}
+div.hit{cursor:default;outline:none}
+div.hit:focus-visible{outline:2px solid #111;outline-offset:4px}
+
+/* barras simples: nome, barra e palavra, sem eixo */
+.sb{display:grid;gap:20px}
+.br{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n w" "t t";gap:8px 16px;align-items:center}
+.br .bn{grid-area:n;font-size:16px;font-weight:500;line-height:1.25}
+.br .bw{grid-area:w;font-size:16px;font-weight:600;line-height:1.25;white-space:nowrap;text-align:right}
+.tr{grid-area:t;display:block;height:22px;background-color:#e2e2e2}
+.tr i{display:block;height:100%;background-color:#111}
+
+/* barras que partem do sono normal */
+.dvg{display:grid;gap:30px}
+.dr,.dx{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:center}
+.dl{font-size:16px;font-weight:500;line-height:1.25;order:1}
+.dr .dv{order:2}
+.dr .dt{order:3;margin-top:4px}
+.dv{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.dv b{font-size:clamp(22px,2.4vw,26px);font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.dt{position:relative;display:block;height:26px;background-color:#e2e2e2}
+.dt::after{content:"";position:absolute;left:50%;top:-7px;bottom:-7px;width:2px;margin-left:-1px;background-color:#111}
+.dt i{position:absolute;top:0;bottom:0;display:block;background-color:#111}
+.dt i.dd{left:50%}
+.dt i.de{right:50%}
+.dt0{display:flex;justify-content:space-between;font-size:14px;font-weight:500;color:#6b6b6b}
+.dt0.dn{justify-content:center;color:#111;margin-top:-10px}
+.dx:first-child{margin-bottom:-14px}
+
+/* cartão de seta: sinal, nome e etiqueta */
+.sc{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;align-items:start;background-color:#f2f2f2;padding:22px 22px 24px;text-align:left}
+.cz .sc{background-color:#fff}
+.sc .sg{display:block;width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:square;stroke-linejoin:miter}
+.sc b{display:block;font-size:21px;font-weight:600;line-height:1.2;letter-spacing:-.01em;padding-top:7px}
+.sc p{margin:6px 0 0;font-size:16px;line-height:1.4;color:#555}
+.sc .tag{margin-top:12px}
+.sc.ln{margin-top:16px}
+.scs{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.grp{display:grid;grid-template-columns:minmax(0,1fr);gap:44px}
+.grp .gh{margin-bottom:18px}
+.tag{display:inline-block;font-size:13px;font-weight:600;line-height:1;padding:5px 9px 6px;border:1.5px solid #111;white-space:nowrap}
+.tag.tp{background-color:#111;color:#f2f2f2}
+.tag.tm{background-color:#fff;color:#111}
+.tag.ti{background-color:transparent;border-color:#9a9a9a;color:#555}
+.esc .sc{background-color:transparent;border:1px solid #3a3a3a;color:#f2f2f2}
+.esc .sc p{color:#9a9a9a}
+.esc .tag.tp{background-color:#f2f2f2;border-color:#f2f2f2;color:#111}
+.esc .tag.tm{background-color:#111;border-color:#f2f2f2;color:#f2f2f2}
+.esc .tag.ti{border-color:#9a9a9a;color:#cfcfcf}
+.esc .nt2{color:#9a9a9a}
+.nt2.fr{margin-top:20px;font-size:18px;color:#cfcfcf}
+.cards.um{grid-template-columns:minmax(0,1fr);margin-top:16px}
+.cl .cards.um .cd{background-color:#f2f2f2}
 
 /* etiqueta do passar o mouse */
 .tip{position:fixed;z-index:70;pointer-events:none;background-color:#111;color:#f2f2f2;padding:9px 12px 10px;font-size:14px;line-height:1.3;max-width:260px;box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:0;transition:opacity .12s}
 .tip.vis{opacity:1}
 .tip strong{display:block;font-size:18px;font-weight:600}
 .tip span{color:#cfcfcf}
+.tip span:empty{display:none}
 
 /* linha de honestidade */
 .hon{margin:48px auto 0;max-width:62ch;text-align:left;border-left:2px solid #111;padding:2px 0 2px 20px}
@@ -173,9 +226,6 @@ svg .hit:focus-visible .fo{stroke:#111;stroke-width:1.5}
 .esc{--bg:#111;background-color:#111;color:#f2f2f2}
 .esc .sob{color:#9a9a9a}
 .esc .gh p{color:#9a9a9a}
-.min3{display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
-.min3 h4{margin:0;font-size:19px;font-weight:600}
-.min3 .pp{margin:2px 0 12px;font-size:15px;color:#9a9a9a}
 .nao{list-style:none;margin:72px auto 0;padding:0;max-width:760px;text-align:left}
 .nao li{border-top:1px solid #3a3a3a;padding:20px 0 22px;font-size:19px;line-height:1.4;color:#9a9a9a}
 .nao li:last-child{border-bottom:1px solid #3a3a3a}
@@ -237,7 +287,16 @@ svg .hit:focus-visible .fo{stroke:#111;stroke-width:1.5}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
   .cd{padding:36px 34px 38px}
   .pic{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
-  .min3{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+  .scs.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grp{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+  .br{grid-template-columns:8.5em minmax(0,1fr) 8.5em;grid-template-areas:"n t w";gap:0 20px}
+  .br .bw{text-align:left}
+  .dr,.dx{grid-template-columns:11em minmax(0,1fr) 13.5em;gap:0 24px}
+  .dx>.dt0{grid-column:2}
+  .dr .dl{grid-column:1;grid-row:1}
+  .dr .dt{grid-column:2;grid-row:1;margin-top:0}
+  .dr .dv{grid-column:3;grid-row:1}
+  .dt0.dn{margin-top:-6px}
   .refs ol{columns:2;column-gap:56px}
   .cz .pn{padding:40px 40px 32px}
 }
@@ -310,15 +369,24 @@ svg .hit:focus-visible .fo{stroke:#111;stroke-width:1.5}
       <div class="cab rv">
         <p class="sob">01 · sono e desempenho</p>
         <h2 class="tit">sono cortado, desempenho menor.</h2>
-        <p class="txt">uma meta-análise de 2025 juntou 45 ensaios. em atletas, perder sono derrubou resistência, potência, força, velocidade e técnica. e o mesmo esforço pareceu mais pesado.<sup class="fn"><a href="#ref-1" aria-label="fonte 1">1</a></sup></p>
+        <p class="txt">uma análise de 2025 juntou 45 estudos com atletas. dormir menos derrubou técnica, resistência, potência, velocidade e força. e o mesmo treino pareceu mais pesado.<sup class="fn"><a href="#ref-1" aria-label="fonte 1">1</a></sup></p>
       </div>
       <figure class="gf rv">
         <div class="pn">
-          <div class="gh"><h3>efeito da privação de sono em atletas</h3><p>diferença média padronizada, com intervalo de confiança de 95%. à esquerda do zero é piora.</p></div>
-          <div class="cv" id="g1"></div>
+          <div class="gh"><h3>o que cai com o sono cortado</h3></div>
+          <div class="cv sb" id="g1">
+            <div class="br" data-tip="técnica: queda grande"><span class="bn">técnica</span><span class="tr" aria-hidden="true"><i class="mk" style="width:87%"></i></span><span class="bw">queda grande</span></div>
+            <div class="br" data-tip="resistência: queda média"><span class="bn">resistência</span><span class="tr" aria-hidden="true"><i class="mk" style="width:66%"></i></span><span class="bw">queda média</span></div>
+            <div class="br" data-tip="potência: queda média"><span class="bn">potência</span><span class="tr" aria-hidden="true"><i class="mk" style="width:63%"></i></span><span class="bw">queda média</span></div>
+            <div class="br" data-tip="velocidade: queda média"><span class="bn">velocidade</span><span class="tr" aria-hidden="true"><i class="mk" style="width:52%"></i></span><span class="bw">queda média</span></div>
+            <div class="br" data-tip="força: queda pequena"><span class="bn">força</span><span class="tr" aria-hidden="true"><i class="mk" style="width:35%"></i></span><span class="bw">queda pequena</span></div>
+          </div>
         </div>
-        <p class="nt2"><b>como ler.</b> 0,2 é um efeito pequeno, 0,5 médio e 0,8 grande.</p>
-        <figcaption>fonte: Kong et al., 2025, meta-análise<sup class="fn"><a href="#ref-1" aria-label="fonte 1">1</a></sup></figcaption>
+        <div class="sc ln">
+          <svg class="sg" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 35V7M9 17L20 6l11 11"/></svg>
+          <div><b>esforço percebido</b><p>o mesmo treino pesa mais</p><span class="tag tp">pior</span></div>
+        </div>
+        <figcaption>fonte: Kong et al., 2025 · 45 ensaios<sup class="fn"><a href="#ref-1" aria-label="fonte 1">1</a></sup></figcaption>
       </figure>
     </div>
   </section>
@@ -329,15 +397,27 @@ svg .hit:focus-visible .fo{stroke:#111;stroke-width:1.5}
       <div class="cab rv">
         <p class="sob">02 · dormir mais</p>
         <h2 class="tit">três noites mudam o relógio.</h2>
-        <p class="txt">nove ciclistas e triatletas fizeram o mesmo contrarrelógio depois de três noites de sono cortado, normal e estendido. com 4,8 horas por noite ficaram 1,6 minuto mais lentos. com 8,4 horas, 1,9 minuto mais rápidos.<sup class="fn"><a href="#ref-2" aria-label="fonte 2">2</a></sup></p>
+        <p class="txt">nove ciclistas e triatletas fizeram o mesmo contrarrelógio depois de três noites dormindo pouco, normal ou muito.<sup class="fn"><a href="#ref-2" aria-label="fonte 2">2</a></sup></p>
       </div>
       <figure class="gf rv">
         <div class="pn">
-          <div class="gh"><h3>tempo no contrarrelógio, em minutos</h3><p>menor é melhor. ponto vazado, sono normal. ponto cheio, a noite alterada.</p></div>
-          <div class="cv" id="g2"></div>
+          <div class="gh"><h3>o mesmo contrarrelógio, depois de três noites</h3></div>
+          <div class="cv dvg" id="g2">
+            <div class="dx"><span class="dt0"><span>mais rápido</span><span>mais lento</span></span></div>
+            <div class="dr" data-tip="dormindo 4,8 h por noite: 1,6 min mais lento">
+              <span class="dl">dormindo 4,8 h por noite</span>
+              <span class="dt" aria-hidden="true"><i class="mk dd" style="width:40%"></i></span>
+              <span class="dv"><b>1,6 min mais lento</b><span class="tag tp">pior</span></span>
+            </div>
+            <div class="dr" data-tip="dormindo 8,4 h por noite: 1,9 min mais rápido">
+              <span class="dl">dormindo 8,4 h por noite</span>
+              <span class="dt" aria-hidden="true"><i class="mk de" style="width:47.5%"></i></span>
+              <span class="dv"><b>1,9 min mais rápido</b><span class="tag tm">melhor</span></span>
+            </div>
+            <div class="dx"><span class="dt0 dn"><span>sono normal</span></span></div>
+          </div>
         </div>
-        <p class="nt2">ensaio cruzado com 9 atletas. médias, com desvio-padrão entre 2,5 e 3,7 minutos.</p>
-        <figcaption>fonte: Roberts et al., 2019, ensaio cruzado<sup class="fn"><a href="#ref-2" aria-label="fonte 2">2</a></sup></figcaption>
+        <figcaption>fonte: Roberts et al., 2019 · 9 atletas<sup class="fn"><a href="#ref-2" aria-label="fonte 2">2</a></sup></figcaption>
       </figure>
       <div class="tri2 rv">
         <h3>no basquete universitário, 5&nbsp;a&nbsp;7&nbsp;semanas dormindo quase 2 horas a mais por noite</h3>
@@ -348,7 +428,7 @@ svg .hit:focus-visible .fo{stroke:#111;stroke-width:1.5}
         </div>
         <p class="nt2" style="margin-top:28px">11 jogadores, sem grupo de controle.<sup class="fn"><a href="#ref-3" aria-label="fonte 3">3</a></sup></p>
       </div>
-      <aside class="hon rv"><p class="hl">o que ainda não se sabe</p><p>uma revisão sistemática de 2021 classificou a evidência sobre estender o sono como de muito baixa a moderada. os estudos são poucos e pequenos.<sup class="fn"><a href="#ref-4" aria-label="fonte 4">4</a></sup></p></aside>
+      <aside class="hon rv"><p class="hl">o que ainda não se sabe</p><p>os estudos sobre dormir mais ainda são poucos e pequenos.<sup class="fn"><a href="#ref-4" aria-label="fonte 4">4</a></sup></p></aside>
     </div>
   </section>
 
@@ -385,7 +465,7 @@ svg .hit:focus-visible .fo{stroke:#111;stroke-width:1.5}
         </figure>
       </div>
       <p class="txt rv" style="margin-top:72px">em outro estudo, com 103 atletas, quase 70% dormiram pior que o habitual na véspera. barulho estava entre as causas mais citadas, com ansiedade, ida ao banheiro e largada cedo.<sup class="fn"><a href="#ref-7" aria-label="fonte 7">7</a></sup></p>
-      <aside class="hon rv"><p class="hl">o que ainda não se sabe</p><p>é quanto uma única noite ruim tira do resultado. nesse mesmo estudo o sono ruim da véspera não se associou ao desempenho, e o consenso de especialistas de 2021 trata o efeito de uma a três noites de sono parcial como incerto.<sup class="fn"><a href="#ref-7" aria-label="fonte 7">7</a>,<a href="#ref-8" aria-label="fonte 8">8</a></sup></p></aside>
+      <aside class="hon rv"><p class="hl">o que ainda não se sabe</p><p>quanto uma noite ruim tira do resultado. no estudo dos 103 atletas, dormir mal na véspera não se ligou a um resultado pior.<sup class="fn"><a href="#ref-7" aria-label="fonte 7">7</a>,<a href="#ref-8" aria-label="fonte 8">8</a></sup></p></aside>
     </div>
   </section>
 
@@ -395,14 +475,26 @@ svg .hit:focus-visible .fo{stroke:#111;stroke-width:1.5}
       <div class="cab rv">
         <p class="sob">04 · barulho</p>
         <h2 class="tit">o barulho tira o sono profundo. o protetor devolve.</h2>
-        <p class="txt">em laboratório, 25 adultos dormiram sete noites com os eletrodos da polissonografia. o ruído intermitente, 93 eventos por noite entre 45 e 65 decibéis, reduziu o sono profundo. com protetor de ouvido, quase todo o efeito do ruído sumiu.<sup class="fn"><a href="#ref-9" aria-label="fonte 9">9</a></sup></p>
+        <p class="txt">25 adultos dormiram sete noites em laboratório. com barulho, o sono profundo caiu. com protetor de ouvido, quase todo o efeito do barulho sumiu.<sup class="fn"><a href="#ref-9" aria-label="fonte 9">9</a></sup></p>
       </div>
       <figure class="gf rv">
-        <div class="pn">
-          <div class="gh"><h3>o ruído do estudo, numa régua de decibéis</h3><p>esquema de leitura, não é resultado medido.</p></div>
-          <div class="cv" id="g4"></div>
+        <div class="gh"><h3>a mesma noite, de três jeitos</h3></div>
+        <div class="scs c3">
+          <div class="sc">
+            <svg class="sg" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 20h24"/></svg>
+            <div><b>quarto silencioso</b><p>sono profundo normal</p></div>
+          </div>
+          <div class="sc">
+            <svg class="sg" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5v28M9 23l11 11 11-11"/></svg>
+            <div><b>com barulho</b><p>menos sono profundo</p><span class="tag tp">pior</span></div>
+          </div>
+          <div class="sc">
+            <svg class="sg" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 15h24M8 25h24"/></svg>
+            <div><b>barulho + protetor de ouvido</b><p>quase igual ao silêncio</p><span class="tag tm">melhor</span></div>
+          </div>
         </div>
-        <figcaption>fonte: Basner et al., 2026, ensaio em laboratório<sup class="fn"><a href="#ref-9" aria-label="fonte 9">9</a></sup></figcaption>
+        <p class="nt2">no barulho mais alto do teste, 65 decibéis, o protetor começou a falhar.<sup class="fn"><a href="#ref-9" aria-label="fonte 9">9</a></sup></p>
+        <figcaption>fonte: Basner et al., 2026 · 25 adultos<sup class="fn"><a href="#ref-9" aria-label="fonte 9">9</a></sup></figcaption>
       </figure>
       <div class="cards">
         <div class="cd rv"><b>ruído rosa não substitui.</b><p>no mesmo estudo, o ruído rosa reduziu o sono REM.<sup class="fn"><a href="#ref-9" aria-label="fonte 9">9</a></sup></p></div>
@@ -422,19 +514,42 @@ svg .hit:focus-visible .fo{stroke:#111;stroke-width:1.5}
       <div class="cab rv">
         <p class="sob">05 · luz</p>
         <h2 class="tit">escuro de verdade muda o dia seguinte.</h2>
-        <p class="txt">94 adultos de 18 a 35 anos dormiram uma semana com máscara e uma sem. com máscara, a memória para fatos novos e o alerta foram melhores. num segundo experimento, com 35 pessoas, o ganho acompanhou o tempo em sono de ondas lentas.<sup class="fn"><a href="#ref-11" aria-label="fonte 11">11</a></sup></p>
+        <p class="txt">94 adultos de 18 a 35 anos dormiram uma semana com máscara e uma sem. com máscara, a memória e o alerta do dia seguinte foram melhores.<sup class="fn"><a href="#ref-11" aria-label="fonte 11">11</a></sup></p>
       </div>
       <figure class="gf rv">
-        <div class="pn">
-          <div class="gh"><h3>a luz dos estudos, numa régua de lux</h3><p>escala logarítmica: cada marca vale dez vezes a anterior. esquema de leitura, não é resultado medido.</p></div>
-          <div class="cv" id="g5"></div>
+        <div class="grp">
+          <div>
+            <div class="gh"><h3>dormindo com máscara</h3><p>94 adultos, uma semana com e uma sem<sup class="fn"><a href="#ref-11" aria-label="fonte 11">11</a></sup></p></div>
+            <div class="scs">
+              <div class="sc">
+                <svg class="sg" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 35V7M9 17L20 6l11 11"/></svg>
+                <div><b>memória</b><span class="tag tm">melhor</span></div>
+              </div>
+              <div class="sc">
+                <svg class="sg" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 35V7M9 17L20 6l11 11"/></svg>
+                <div><b>alerta</b><span class="tag tm">melhor</span></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="gh"><h3>dormindo com luz no quarto</h3><p>100 lux, uma noite<sup class="fn"><a href="#ref-12" aria-label="fonte 12">12</a></sup></p></div>
+            <div class="scs">
+              <div class="sc">
+                <svg class="sg" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 35V7M9 17L20 6l11 11"/></svg>
+                <div><b>batimentos durante o sono</b><span class="tag tp">pior</span></div>
+              </div>
+              <div class="sc">
+                <svg class="sg" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 35V7M9 17L20 6l11 11"/></svg>
+                <div><b>resistência à insulina de manhã</b><span class="tag tp">pior</span></div>
+              </div>
+            </div>
+          </div>
         </div>
-        <figcaption>fontes: Mason et al., 2022<sup class="fn"><a href="#ref-12" aria-label="fonte 12">12</a></sup> e Chamorro et al., 2021<sup class="fn"><a href="#ref-13" aria-label="fonte 13">13</a></sup></figcaption>
+        <div class="cards um">
+          <div class="cd"><b>até luz bem fraca pesa.</b><p>com menos de 5 lux por duas noites, o sono profundo demorou mais a chegar.</p><p class="nt2">20 homens saudáveis.<sup class="fn"><a href="#ref-13" aria-label="fonte 13">13</a></sup></p></div>
+        </div>
+        <figcaption>fontes: Greco et al., 2023<sup class="fn"><a href="#ref-11" aria-label="fonte 11">11</a></sup> e Mason et al., 2022<sup class="fn"><a href="#ref-12" aria-label="fonte 12">12</a></sup></figcaption>
       </figure>
-      <div class="cards">
-        <div class="cd rv"><b>100 lux, uma noite.</b><p>coração mais acelerado durante o sono, menor variabilidade da frequência cardíaca e mais resistência à insulina na manhã seguinte.<sup class="fn"><a href="#ref-12" aria-label="fonte 12">12</a></sup></p></div>
-        <div class="cd rv"><b>menos de 5 lux, duas noites.</b><p>o tempo de sono não mudou, mas o sono profundo demorou mais a chegar e as ondas lentas da primeira hora caíram. a glicose não mudou.<sup class="fn"><a href="#ref-13" aria-label="fonte 13">13</a></sup></p><p class="nt2">20 homens saudáveis.</p></div>
-      </div>
       <aside class="hon rv"><p class="hl">o que ainda não se sabe</p><p>o estudo da máscara é um só, com adultos jovens. falta outro grupo repetir.</p></aside>
     </div>
   </section>
@@ -445,7 +560,7 @@ svg .hit:focus-visible .fo{stroke:#111;stroke-width:1.5}
       <div class="cab rv">
         <p class="sob">06 · nariz</p>
         <h2 class="tit">a tira abre o nariz. isso está medido.</h2>
-        <p class="txt">em 51 adultos de nariz saudável, a tira aumentou a área mais estreita do nariz e reduziu a resistência à passagem do ar.<sup class="fn"><a href="#ref-14" aria-label="fonte 14">14</a></sup></p>
+        <p class="txt">em 51 adultos de nariz saudável, a tira alargou o ponto mais estreito do nariz e o ar passou com menos resistência.<sup class="fn"><a href="#ref-14" aria-label="fonte 14">14</a></sup></p>
       </div>
       <figure class="nar rv">
         <svg viewBox="0 0 600 330" role="img" aria-label="esquema de um rosto de olhos fechados visto de frente, com a tira preta atravessada sobre o dorso do nariz, logo acima das narinas, um corte claro no centro e duas setas que apontam para fora, dos dois lados">
@@ -473,12 +588,12 @@ svg .hit:focus-visible .fo{stroke:#111;stroke-width:1.5}
         <figure class="rv" style="margin:0">
           <p class="gn">9 de 20</p>
           <div class="cv" id="g6a"></div>
-          <figcaption class="lg2">adultos saudáveis tiveram queda significativa da resistência nasal em respiração tranquila.<sup class="fn"><a href="#ref-15" aria-label="fonte 15">15</a></sup></figcaption>
+          <figcaption class="lg2">adultos saudáveis respiraram com menos resistência no nariz, em repouso.<sup class="fn"><a href="#ref-15" aria-label="fonte 15">15</a></sup></figcaption>
         </figure>
         <figure class="rv" style="margin:0">
           <p class="gn">11 de 15</p>
           <div class="cv" id="g6b"></div>
-          <figcaption class="lg2">tiveram queda em repouso. neles, respirar pelo nariz no exercício custou menos trabalho.<sup class="fn"><a href="#ref-16" aria-label="fonte 16">16</a></sup></figcaption>
+          <figcaption class="lg2">também tiveram menos resistência em repouso. neles, respirar pelo nariz no exercício deu menos trabalho.<sup class="fn"><a href="#ref-16" aria-label="fonte 16">16</a></sup></figcaption>
         </figure>
       </div>
       <p class="txt rv" style="margin-top:64px">nem todo nariz responde igual. quem tem mais resistência em repouso tende a responder mais.<sup class="fn"><a href="#ref-15" aria-label="fonte 15">15</a></sup></p>
@@ -493,13 +608,23 @@ svg .hit:focus-visible .fo{stroke:#111;stroke-width:1.5}
         <h2 class="tit">o que a gente não promete.</h2>
       </div>
       <figure class="gf rv">
-        <div class="gh"><h3>tira nasal no exercício, pessoas saudáveis</h3><p>diferença média com a tira, intervalo de confiança de 95%. os três intervalos cruzam o zero.</p></div>
-        <div class="min3">
-          <div><h4>VO2máx</h4><p class="pp">168 participantes</p><div class="cv" id="g7a"></div></div>
-          <div><h4>frequência cardíaca</h4><p class="pp">138 participantes</p><div class="cv" id="g7b"></div></div>
-          <div><h4>percepção de esforço</h4><p class="pp">92 participantes</p><div class="cv" id="g7c"></div></div>
+        <div class="gh"><h3>tira nasal no treino, pessoas saudáveis</h3></div>
+        <div class="scs c3">
+          <div class="sc">
+            <svg class="sg" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 15h24M8 25h24"/></svg>
+            <div><b>VO2máx</b><span class="tag ti">igual</span></div>
+          </div>
+          <div class="sc">
+            <svg class="sg" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 15h24M8 25h24"/></svg>
+            <div><b>frequência cardíaca</b><span class="tag ti">igual</span></div>
+          </div>
+          <div class="sc">
+            <svg class="sg" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 15h24M8 25h24"/></svg>
+            <div><b>esforço percebido</b><span class="tag ti">igual</span></div>
+          </div>
         </div>
-        <figcaption>fonte: Dinardi et al., 2021, revisão sistemática com meta-análise<sup class="fn"><a href="#ref-17" aria-label="fonte 17">17</a></sup></figcaption>
+        <p class="nt2 fr">com tira ou sem tira, o resultado foi o mesmo.</p>
+        <figcaption>fonte: Dinardi et al., 2021 · 19 estudos<sup class="fn"><a href="#ref-17" aria-label="fonte 17">17</a></sup></figcaption>
       </figure>
       <ul class="nao rv">
         <li><b>desempenho pela tira.</b> a meta-análise de 2021 não encontrou ganho.<sup class="fn"><a href="#ref-17" aria-label="fonte 17">17</a></sup></li>
@@ -605,15 +730,6 @@ svg .hit:focus-visible .fo{stroke:#111;stroke-width:1.5}
   function f(n,d,mais){ var s=Math.abs(n).toFixed(d).replace('.',','); return (n<0?'−':(mais&&n>0?'+':''))+s; }
   function esc(a,b,c,d){ return function(v){ return c+(v-a)/(b-a)*(d-c); }; }
   function mede(s,str,size,peso){ var t=tx(s,0,-999,str,{'font-size':size,'font-weight':peso||400}); var w=t.getComputedTextLength(); s.removeChild(t); return w; }
-  // quebra o texto em linhas pela largura medida
-  function quebra(s,x,y,str,maxW,size,lh,a){
-    var pal=str.split(' '), lin=[], cur='';
-    pal.forEach(function(w){ var tent=cur?cur+' '+w:w; if(cur && mede(s,tent,size,a&&a['font-weight'])>maxW){ lin.push(cur); cur=w; } else cur=tent; });
-    if(cur) lin.push(cur);
-    var t=el('text',Object.assign({x:x,y:y,'font-size':size},a||{}),s);
-    lin.forEach(function(l,i){ var ts=el('tspan',{x:x,dy:i?lh:0},t); ts.textContent=l; });
-    return lin.length;
-  }
   function novo(box,rot){ box.innerHTML=''; var s=el('svg',{role:'img','aria-label':rot},box); return s; }
   function fecha(s,W,H){ s.setAttribute('width',W); s.setAttribute('height',H); s.setAttribute('viewBox','0 0 '+W+' '+H); }
 
@@ -627,9 +743,9 @@ svg .hit:focus-visible .fo{stroke:#111;stroke-width:1.5}
     var tw=tip.offsetWidth, th=tip.offsetHeight;
     var L=Math.max(8,Math.min(innerWidth-tw-8,x-tw/2)), T=y-th-14; if(T<60) T=y+22;
     tip.style.left=L+'px'; tip.style.top=T+'px';
-    var s=g.ownerSVGElement; s.classList.add('hov'); [].forEach.call(s.querySelectorAll('.hit.on'),function(o){o.classList.remove('on');}); g.classList.add('on');
+    var s=g.ownerSVGElement||g.parentNode; s.classList.add('hov'); [].forEach.call(s.querySelectorAll('.hit.on'),function(o){o.classList.remove('on');}); g.classList.add('on');
   }
-  function some(g){ tip.classList.remove('vis'); if(g){ g.classList.remove('on'); g.ownerSVGElement.classList.remove('hov'); } }
+  function some(g){ tip.classList.remove('vis'); if(g){ g.classList.remove('on'); (g.ownerSVGElement||g.parentNode).classList.remove('hov'); } }
   function hit(g,forte,fraco){
     g.__f=forte; g.__w=fraco; g.setAttribute('class',(g.getAttribute('class')||'')+' hit'); g.setAttribute('tabindex','0');
     g.addEventListener('pointerenter',function(e){ if(e.pointerType!=='touch') mostra(g,e); });
@@ -642,117 +758,26 @@ svg .hit:focus-visible .fo{stroke:#111;stroke-width:1.5}
   document.addEventListener('click',function(){ if(fixo){ some(fixo); fixo=null; } });
   addEventListener('scroll',function(){ if(fixo){ some(fixo); fixo=null; } },{passive:true});
 
-  // grade vertical e eixo de baixo
-  function eixo(s,x,ticks,fmt,y0,y1,cor,corT,titulo,W,zero,corZ){
-    ticks.forEach(function(t){
-      var X=x(t);
-      el('line',{x1:X,x2:X,y1:y0,y2:y1,stroke:(zero&&t===0)?corZ:cor,'stroke-width':(zero&&t===0)?1.5:1},s);
-      tx(s,X,y1+20,fmt(t),{'font-size':13,fill:corT,'text-anchor':'middle','font-variant-numeric':'tabular-nums'});
-    });
-    if(titulo) tx(s,(x(ticks[0])+x(ticks[ticks.length-1]))/2,y1+42,titulo,{'font-size':13,fill:corT,'text-anchor':'middle'});
-  }
-
-  /* 1 · floresta da privação de sono */
-  function g1(box){
-    var R=[['controle de habilidade',-0.87,-1.70,-0.04],['resistência aeróbica',-0.66,-1.28,-0.04],['potência explosiva',-0.63,-0.94,-0.33],['velocidade',-0.52,-0.83,-0.22],['força máxima',-0.35,-0.56,-0.14],['percepção de esforço',0.39,0.11,0.66]];
-    var W=box.clientWidth, mob=W<620;
-    var s=novo(box,'privação de sono em atletas: cinco desfechos de desempenho com o ponto e o intervalo à esquerda do zero, ou seja, pioraram; o maior efeito foi no controle de habilidade, −0,87. a percepção de esforço ficou à direita do zero, +0,39: o esforço pesou mais.');
-    var lw=mob?0:Math.max.apply(null,R.map(function(r){return mede(s,r[0],16,500);}))+24;
-    var vw=mob?0:Math.max.apply(null,R.map(function(r){return mede(s,f(r[1],2,true),16,600)+mede(s,' ('+f(r[2],2)+' a '+f(r[3],2)+')',14);}))+12;
-    var pl=mob?10:lw, pr=mob?W-10:W-vw-24, x=esc(-2,1,pl,pr);
-    var rh=mob?66:50, y=4, pos=[];
-    R.forEach(function(r,i){
-      if(i===5){ y+=18; el('line',{x1:0,x2:W,y1:y,y2:y,stroke:K.g5,'stroke-width':1},s); y+=18; }
-      pos.push(y); y+=rh;
-      if(i===5){ var gn=el('g',{class:'nota'},s), nl=quebra(gn,0,y+2,'aqui, à direita do zero é pior: o esforço pesa mais.',mob?W:lw+(pr-pl)*0.9,14,18,{fill:K.g3,'font-style':'italic'}); var bb=gn.getBBox(); var fd=el('rect',{x:bb.x-4,y:bb.y-2,width:bb.width+8,height:bb.height+4,fill:K.wh},gn); gn.insertBefore(fd,gn.firstChild); y+=nl*18+6; }
-    });
-    var top=0, bot=y+4;
-    // grade primeiro, por baixo dos pontos e da nota
-    var gr=el('g',{},s); s.insertBefore(gr,s.firstChild);
-    var T=[-2,-1.5,-1,-0.5,0,0.5,1];
-    eixo(gr,x,T,function(t){return t===0?'0':f(t,t%1?1:0);},top,bot,K.g6,K.g3,'diferença média padronizada',W,true,K.ink);
-    R.forEach(function(r,i){
-      var y0=pos[i], g=el('g',{},s), cy=mob?y0+42:y0+rh/2;
-      el('rect',{class:'alvo',x:0,y:y0,width:W,height:rh,fill:'transparent'},g);
-      var rot=f(r[1],2,true), ic=f(r[2],2)+' a '+f(r[3],2);
-      if(mob){
-        el('rect',{x:0,y:y0,width:W,height:24,fill:K.wh},g);
-        tx(g,0,y0+17,r[0],{'font-size':15,'font-weight':500,fill:K.ink});
-        var t=tx(g,W,y0+17,'',{'font-size':15,'text-anchor':'end'});
-        var a=el('tspan',{'font-weight':600,fill:K.ink},t); a.textContent=rot;
-        var b=el('tspan',{fill:K.g3,'font-size':13},t); b.textContent=' ('+ic+')';
-      } else {
-        tx(g,0,cy+5,r[0],{'font-size':16,'font-weight':500,fill:K.ink});
-        var t2=tx(g,pr+24,cy+5,'',{'font-size':16});
-        var a2=el('tspan',{'font-weight':600,fill:K.ink},t2); a2.textContent=rot;
-        var b2=el('tspan',{fill:K.g3,'font-size':14},t2); b2.textContent=' ('+ic+')';
-      }
-      el('line',{class:'mk',x1:x(r[2]),x2:x(r[3]),y1:cy,y2:cy,stroke:K.ink,'stroke-width':2.5,'stroke-linecap':'butt'},g);
-      [r[2],r[3]].forEach(function(v){ el('line',{class:'mk',x1:x(v),x2:x(v),y1:cy-6,y2:cy+6,stroke:K.ink,'stroke-width':2},g); });
-      el('circle',{class:'mk',cx:x(r[1]),cy:cy,r:7,fill:K.ink,stroke:K.wh,'stroke-width':2},g);
-      el('rect',{class:'fo',x:1,y:y0+1,width:W-2,height:rh-2,fill:'none'},g);
-      hit(g,rot,r[0]+' · intervalo de 95%: '+ic);
-    });
-    fecha(s,W,bot+50);
-  }
-
-  /* 2 · haltere do contrarrelógio */
-  function g2(box){
-    var R=[{l:'três noites de sono cortado (4,8 h)',a:58.8,b:60.4,bl:'cortado',d:'+1,6 min'},{l:'três noites de sono estendido (8,4 h)',a:58.7,b:56.8,bl:'estendido',d:'−1,9 min'}];
-    var W=box.clientWidth, mob=W<620;
-    var s=novo(box,'tempo no contrarrelógio. depois de três noites de sono cortado, 60,4 minutos contra 58,8 com sono normal, 1,6 minuto mais lento. depois de três noites de sono estendido, 56,8 contra 58,7, 1,9 minuto mais rápido. eixo de 56 a 61 minutos.');
-    var lw=mob?0:230, dw=mob?0:110, pl=mob?18:lw+28, pr=mob?W-18:W-dw-28, x=esc(56,61,pl,pr);
-    var y=0, pos=[];
-    R.forEach(function(r){ pos.push(y); y+=mob?138:118; });
-    var bot=y-6;
-    eixo(el('g',{},s),x,[56,57,58,59,60,61],function(t){return t===61?'61 min':String(t);},0,bot,K.g6,K.g3,'a escala começa em 56 minutos, não em zero',W);
-    R.forEach(function(r){
-      var y0=pos[r===R[0]?0:1], g=el('g',{},s), cy;
-      el('rect',{class:'alvo',x:0,y:y0,width:W,height:mob?132:112,fill:'transparent'},g);
-      if(mob){
-        tx(g,0,y0+22,r.l,{'font-size':15,'font-weight':500,fill:K.ink});
-        tx(g,W,y0+48,r.d,{'font-size':22,'font-weight':600,fill:K.ink,'text-anchor':'end'});
-        cy=y0+92;
-      } else {
-        quebra(g,0,y0+52,r.l,lw,17,22,{'font-weight':500,fill:K.ink});
-        cy=y0+60;
-        tx(g,W,cy+8,r.d,{'font-size':26,'font-weight':600,fill:K.ink,'text-anchor':'end'});
-      }
-      el('line',{class:'mk',x1:x(r.a),x2:x(r.b),y1:cy,y2:cy,stroke:K.g4,'stroke-width':3},g);
-      el('circle',{class:'mk',cx:x(r.a),cy:cy,r:8,fill:K.wh,stroke:K.ink,'stroke-width':2.5},g);
-      el('circle',{class:'mk',cx:x(r.b),cy:cy,r:8,fill:K.ink,stroke:K.wh,'stroke-width':2},g);
-      [[r.a,'normal',400],[r.b,r.bl,600]].forEach(function(p){
-        tx(g,x(p[0]),cy-18,f(p[0],1),{'font-size':16,'font-weight':p[2],fill:K.ink,'text-anchor':'middle'});
-        tx(g,x(p[0]),cy+30,p[1],{'font-size':13,fill:K.g3,'text-anchor':'middle'});
-      });
-      el('rect',{class:'fo',x:1,y:y0+1,width:W-2,height:(mob?132:112)-2,fill:'none'},g);
-      hit(g,r.d,'normal '+f(r.a,1)+' min · '+r.bl+' '+f(r.b,1)+' min');
-    });
-    fecha(s,W,bot+50);
-  }
-
-  /* barras horizontais a partir do zero */
+  /* barras horizontais, sem eixo: trilha clara, barra e o valor escrito dentro da ponta */
   function barras(box,o){
     var W=box.clientWidth, mob=W<440;
     var s=novo(box,o.aria);
     var lw=mob?0:Math.max.apply(null,o.R.map(function(r){return mede(s,r[0],16,500);}))+20;
-    var vw=Math.max.apply(null,o.R.map(function(r){return mede(s,o.vf(r[1]),16,600);}))+12;
-    var pl=lw, pr=W-vw, x=esc(0,o.max,pl,pr);
-    var rh=mob?66:52, bh=22, y=0, pos=[];
+    var pl=lw, pr=W, x=esc(0,o.max,pl,pr);
+    var rh=mob?62:48, bh=22, y=0, pos=[];
     o.R.forEach(function(){ pos.push(y); y+=rh; });
-    var bot=y;
-    eixo(el('g',{},s),x,o.T,o.tf,0,bot,K.g6,K.g3,o.tit,W);
     o.R.forEach(function(r,i){
       var y0=pos[i], g=el('g',{},s), by=mob?y0+28:y0+(rh-bh)/2;
       el('rect',{class:'alvo',x:0,y:y0,width:W,height:rh,fill:'transparent'},g);
       if(mob) tx(g,0,y0+18,r[0],{'font-size':15,'font-weight':500,fill:K.ink});
       else tx(g,0,by+bh/2+5,r[0],{'font-size':16,'font-weight':500,fill:K.ink});
+      el('rect',{x:x(0),y:by,width:x(o.max)-x(0),height:bh,fill:K.g6},g);
       el('rect',{class:'mk',x:x(0),y:by,width:x(r[1])-x(0),height:bh,fill:r[2]||K.ink},g);
-      tx(g,x(r[1])+8,by+bh/2+6,o.vf(r[1]),{'font-size':16,'font-weight':600,fill:K.ink});
+      tx(g,x(r[1])-8,by+bh/2+6,o.vf(r[1]),{'font-size':15,'font-weight':600,fill:(r[2]||K.ink)===K.ink?K.wh:K.ink,'text-anchor':'end'});
       el('rect',{class:'fo',x:1,y:y0+1,width:W-2,height:rh-2,fill:'none'},g);
-      hit(g,o.vf(r[1]),r[0]);
+      hit(g,r[0]+': '+o.vf(r[1])+o.suf,'');
     });
-    fecha(s,W,bot+(o.tit?50:30));
+    fecha(s,W,y);
   }
 
   /* 3a · grade de 100 quadrados */
@@ -770,81 +795,6 @@ svg .hit:focus-visible .fo{stroke:#111;stroke-width:1.5}
     fecha(s,W,W);
   }
 
-  /* 4 · régua de decibéis (esquema) */
-  function g4(box){
-    var W=box.clientWidth, mob=W<620;
-    var s=novo(box,'esquema: régua de 40 a 70 decibéis com a faixa de 45 a 65 marcada como o ruído testado no estudo, e uma marca em 65, onde o protetor começou a falhar.');
-    var pl=14, pr=W-16, x=esc(40,70,pl,pr);
-    var by=44, bh=34;
-    tx(s,(x(45)+x(65))/2,by-14,'ruído testado · 45 a 65 dBA',{'font-size':15,'font-weight':600,fill:K.ink,'text-anchor':'middle'});
-    var g=el('g',{},s);
-    el('rect',{class:'mk alvo',x:x(45),y:by,width:x(65)-x(45),height:bh,fill:K.g5},g);
-    hit(g,'45 a 65 dBA','faixa do ruído intermitente do estudo, 93 eventos por noite');
-    var ay=by+bh+10;
-    el('line',{x1:pl,x2:pr,y1:ay,y2:ay,stroke:K.g4,'stroke-width':1},s);
-    for(var v=40; v<=70; v++){
-      var big=v%5===0;
-      el('line',{x1:x(v),x2:x(v),y1:ay,y2:ay+(big?10:5),stroke:big?K.g3:K.g5,'stroke-width':1},s);
-      if(big) tx(s,x(v),ay+28,String(v),{'font-size':13,fill:K.g3,'text-anchor':'middle','font-variant-numeric':'tabular-nums'});
-    }
-    tx(s,pl,ay+50,'decibéis (dBA)',{'font-size':13,fill:K.g3});
-    // marcador em 65
-    var g2=el('g',{},s), mx=x(65);
-    el('line',{class:'mk',x1:mx,x2:mx,y1:by-4,y2:ay+12,stroke:K.ink,'stroke-width':2},g2);
-    el('line',{class:'mk',x1:mx,x2:mx,y1:ay+36,y2:ay+56,stroke:K.ink,'stroke-width':1.5},g2);
-    el('rect',{class:'alvo',x:mx-12,y:by-4,width:24,height:ay+52-by,fill:'transparent'},g2);
-    var n=quebra(g2,mx+1,ay+74,'no nível mais alto o protetor começou a falhar',mob?Math.min(mx-10,230):320,15,19,{'font-weight':500,fill:K.ink,'text-anchor':'end'});
-    hit(g2,'65 dBA','no nível mais alto o protetor começou a falhar');
-    fecha(s,W,ay+74+(n-1)*19+12);
-  }
-
-  /* 5 · régua de luz, escala logarítmica (esquema) */
-  function g5(box){
-    var W=box.clientWidth, mob=W<620;
-    var s=novo(box,'esquema: régua de luz em escala logarítmica de 1 a 1.000 lux, com três marcas: menos de 3 lux, o quarto escuro do estudo; menos de 5 lux, luz bem fraca; 100 lux, luz ambiente moderada.');
-    var pl=14, pr=W-14, L=function(v){ return pl+Math.log10(v)/3*(pr-pl); };
-    var M=[{v:3,a:'menos de 3 lux',b:'quarto escuro do estudo',menos:true},{v:5,a:'menos de 5 lux',b:'luz bem fraca',menos:true},{v:100,a:'100 lux',b:'luz ambiente moderada'}];
-    var fs=mob?15:16, fs2=mob?14:15;
-    // rótulos acima: o mais à esquerda no andar de cima, para nenhuma linha de chamada cruzar texto
-    var ay=150;
-    var andar=[22,82]; // y da primeira linha de cada rótulo acima
-    function rot(g,m,y,ancora,xx){
-      tx(g,xx,y,m.a,{'font-size':fs,'font-weight':600,fill:K.ink,'text-anchor':ancora});
-      tx(g,xx,y+20,m.b,{'font-size':fs2,fill:K.g3,'text-anchor':ancora});
-    }
-    // faixa da régua
-    el('line',{x1:pl,x2:pr,y1:ay,y2:ay,stroke:K.g4,'stroke-width':1},s);
-    [1,10,100,1000].forEach(function(d,i){
-      for(var k=1;k<10 && d*k<=1000;k++){
-        var v=d*k, big=k===1;
-        el('line',{x1:L(v),x2:L(v),y1:ay,y2:ay+(big?10:5),stroke:big?K.g3:K.g5,'stroke-width':1},s);
-      }
-      tx(s,L(d),ay+28,d===1000?'1.000 lux':String(d),{'font-size':13,fill:K.g3,'text-anchor':d===1?'start':(d===1000?'end':'middle'),'font-variant-numeric':'tabular-nums'});
-    });
-    M.forEach(function(m,i){
-      var g=el('g',{},s), X=L(m.v);
-      if(i<2){
-        var y=andar[i];
-        el('line',{class:'mk',x1:X,x2:X,y1:y+30,y2:ay,stroke:K.ink,'stroke-width':1.5},g);
-        // "menos de": uma seta curta para a esquerda, junto à régua
-        el('path',{class:'mk',d:'M'+(X-2)+' '+(ay-9)+' L'+(X-16)+' '+(ay-9)+' M'+(X-11)+' '+(ay-14)+' L'+(X-16)+' '+(ay-9)+' L'+(X-11)+' '+(ay-4),stroke:K.ink,'stroke-width':1.5,fill:'none'},g);
-        el('circle',{class:'mk',cx:X,cy:ay,r:5,fill:K.ink,stroke:K.wh,'stroke-width':2},g);
-        rot(g,m,y,'start',X-1);
-        el('rect',{class:'alvo',x:X-12,y:y-16,width:Math.max(mede(s,m.b,fs2),mede(s,m.a,fs,600))+16,height:ay-y+22,fill:'transparent'},g);
-      } else {
-        el('circle',{class:'mk',cx:X,cy:ay,r:6,fill:K.ink,stroke:K.wh,'stroke-width':2},g);
-        el('line',{class:'mk',x1:X,x2:X,y1:ay+36,y2:ay+50,stroke:K.ink,'stroke-width':1.5},g);
-        var wmax=Math.max(mede(s,m.a,fs,600),mede(s,m.b,fs2));
-        var anc='middle', xx=X;
-        if(X+wmax/2>W){ anc='end'; xx=W; } else if(X-wmax/2<0){ anc='start'; xx=0; }
-        rot(g,m,ay+68,anc,xx);
-        el('rect',{class:'alvo',x:X-14,y:ay-14,width:28,height:110,fill:'transparent'},g);
-      }
-      hit(g,m.a,m.b);
-    });
-    fecha(s,W,ay+100);
-  }
-
   /* 6 · pictogramas de pontos */
   function pic(box,n,cheios,rot){
     var W=Math.min(box.clientWidth,300), por=10, lin=Math.ceil(n/por);
@@ -855,33 +805,9 @@ svg .hit:focus-visible .fo{stroke:#111;stroke-width:1.5}
       var cx=c*(i%por)+c/2, cy=c*Math.floor(i/por)+c/2, ch=i<cheios;
       el('circle',{class:'mk',cx:cx,cy:cy,r:ch?r:r-1.25,fill:ch?K.ink:'none',stroke:ch?'none':K.g4,'stroke-width':2.5},ch?gc:gv);
     }
-    hit(gc,cheios+' de '+n,'tiveram queda da resistência nasal');
-    hit(gv,(n-cheios)+' de '+n,'sem queda significativa');
+    hit(gc,cheios+' de '+n,'menos resistência no nariz');
+    hit(gv,(n-cheios)+' de '+n,'os demais');
     fecha(s,W,c*lin);
-  }
-
-  /* 7 · mini-florestas no escuro, uma escala para cada desfecho */
-  function mini(box,o){
-    var W=box.clientWidth;
-    var s=novo(box,o.aria);
-    var pl=12, pr=W-12, x=esc(o.d[0],o.d[1],pl,pr);
-    var cy=58, bot=92;
-    eixo(el('g',{},s),x,o.T,function(t){return t===0?'0':f(t,o.td);},0,bot,K.g1,K.g4,null,W,true,K.g4);
-    var g=el('g',{},s);
-    el('rect',{class:'alvo',x:0,y:0,width:W,height:bot,fill:'transparent'},g);
-    el('line',{class:'mk',x1:x(o.lo),x2:x(o.hi),y1:cy,y2:cy,stroke:K.g7,'stroke-width':2.5},g);
-    [o.lo,o.hi].forEach(function(v){ el('line',{class:'mk',x1:x(v),x2:x(v),y1:cy-6,y2:cy+6,stroke:K.g7,'stroke-width':2},g); });
-    el('circle',{class:'mk',cx:x(o.v),cy:cy,r:7,fill:K.g7,stroke:K.ink,'stroke-width':2},g);
-    var lab=f(o.v,2), ic=f(o.lo,2)+' a '+f(o.hi,2);
-    var t=tx(g,0,cy-22,'',{'font-size':15,'text-anchor':'middle'});
-    var a=el('tspan',{'font-weight':600,fill:K.g7},t); a.textContent=lab;
-    var b=el('tspan',{fill:K.g4,'font-size':13},t); b.textContent=' ('+ic+')';
-    var tw=t.getComputedTextLength(), cx=Math.max(tw/2,Math.min(W-tw/2,x(o.v)));
-    t.setAttribute('x',cx);
-    var fundo=el('rect',{x:cx-tw/2-6,y:cy-38,width:tw+12,height:22,fill:K.ink},g);
-    g.insertBefore(fundo,t);
-    hit(g,lab,'intervalo de 95%: '+ic+' · cruza o zero');
-    fecha(s,W,bot+30);
   }
 
   function pesos(){
@@ -894,16 +820,11 @@ svg .hit:focus-visible .fo{stroke:#111;stroke-width:1.5}
   }
 
   var G={
-    g1:g1, g2:g2,
     g3a:g3a,
-    g3b:function(b){ barras(b,{R:[['pensar na competição',83.5],['dificuldade para pegar no sono',82.1],['nervosismo',43.8]],max:100,T:[0,25,50,75,100],tf:function(t){return t+'%';},vf:function(v){return f(v,1)+'%';},tit:null,aria:'o que os atletas relataram: pensar na competição, 83,5%; dificuldade para pegar no sono, 82,1%; nervosismo, 43,8%. barras de 0 a 100%.'}); },
-    g3c:function(b){ barras(b,{R:[['prova à noite',80,K.g4],['média geral',60,K.ink],['prova de dia',20,K.g4]],max:80,T:[0,20,40,60,80],tf:function(t){return String(t);},vf:function(v){return v+' min';},tit:'minutos a menos de sono',aria:'sono perdido na noite da competição: 80 minutos em prova à noite, 60 minutos na média geral e 20 minutos em prova de dia. barras a partir do zero.'}); },
-    g4:g4, g5:g5,
-    g6a:function(b){ pic(b,20,9,'20 pontos, 9 cheios: 9 de 20 adultos saudáveis tiveram queda significativa da resistência nasal.'); },
-    g6b:function(b){ pic(b,15,11,'15 pontos, 11 cheios: 11 de 15 adultos tiveram queda da resistência nasal em repouso.'); },
-    g7a:function(b){ mini(b,{v:0.86,lo:-0.43,hi:2.15,d:[-1,3],T:[-1,0,1,2,3],td:0,aria:'VO2máx: diferença média 0,86, intervalo de −0,43 a 2,15, que cruza o zero.'}); },
-    g7b:function(b){ mini(b,{v:0.02,lo:-3.19,hi:3.22,d:[-4,4],T:[-4,-2,0,2,4],td:0,aria:'frequência cardíaca: diferença média 0,02, intervalo de −3,19 a 3,22, que cruza o zero.'}); },
-    g7c:function(b){ mini(b,{v:-0.12,lo:-0.52,hi:0.28,d:[-0.6,0.6],T:[-0.6,-0.3,0,0.3,0.6],td:1,aria:'percepção de esforço: diferença média −0,12, intervalo de −0,52 a 0,28, que cruza o zero.'}); }
+    g3b:function(b){ barras(b,{R:[['pensar na competição',83.5],['dificuldade para pegar no sono',82.1],['nervosismo',43.8]],max:100,vf:function(v){return f(v,1)+'%';},suf:' dos atletas',aria:'o que os atletas relataram: pensar na competição, 83,5%; dificuldade para pegar no sono, 82,1%; nervosismo, 43,8%.'}); },
+    g3c:function(b){ barras(b,{R:[['prova à noite',80],['média geral',60],['prova de dia',20]],max:80,vf:function(v){return v+' min';},suf:' a menos de sono',aria:'sono perdido na noite da competição: 80 minutos em prova à noite, 60 minutos na média geral e 20 minutos em prova de dia.'}); },
+    g6a:function(b){ pic(b,20,9,'20 pontos, 9 cheios: 9 de 20 adultos saudáveis respiraram com menos resistência no nariz, em repouso.'); },
+    g6b:function(b){ pic(b,15,11,'15 pontos, 11 cheios: 11 de 15 adultos tiveram menos resistência no nariz em repouso.'); }
   };
   function desenha(forca){
     Object.keys(G).forEach(function(id){
@@ -912,6 +833,7 @@ svg .hit:focus-visible .fo{stroke:#111;stroke-width:1.5}
     });
     pesos();
   }
+  [].forEach.call(document.querySelectorAll('[data-tip]'),function(r){ hit(r,r.getAttribute('data-tip'),''); });
   var pronto=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
   desenha(true);
   pronto.then(function(){ desenha(true); });
